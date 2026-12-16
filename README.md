@@ -4,36 +4,6 @@ API REST para crear, listar, actualizar y eliminar tareas. Cada tarea tiene un t
 
 FastAPI expone las rutas y genera la documentación interactiva. La aplicación usa Pydantic para validar las respuestas y Psycopg2 para ejecutar consultas SQL parametrizadas.
 
-## Cómo funciona una petición
-
-El cliente elige una operación en Swagger UI o Postman. FastAPI valida los parámetros y llama a la función correspondiente del router. El router prepara el SQL y delega su ejecución en Psycopg2.
-
-```mermaid
-flowchart TD
-    cliente["Cliente · Swagger UI o Postman"] -->|Petición HTTP| api["FastAPI · app/main.py"]
-    api -->|Ruta y parámetros| router["app/routers/task.py"]
-    router --> lista["GET /tasks/<br/>Listar"]
-    router --> una["GET /tasks/{id}<br/>Consultar"]
-    router --> crear["POST /tasks/<br/>Crear"]
-    router --> editar["PUT /tasks/{id}<br/>Actualizar"]
-    router --> borrar["DELETE /tasks/{id}<br/>Eliminar"]
-    lista -->|SELECT| todas["fetch_all()"]
-    una -->|SELECT| fila["fetch_one()"]
-    crear -->|INSERT| fila
-    editar -->|UPDATE| fila
-    borrar -->|DELETE| fila
-    subgraph db["app/database/db.py"]
-        todas --> cursor["Psycopg2 · Conexión y cursor"]
-        fila --> cursor
-    end
-    cursor -->|SQL parametrizado| pg[("PostgreSQL · tasks")]
-    pg -->|Filas| resultado["Psycopg2 devuelve los datos al router"]
-    resultado --> respuesta["FastAPI genera la respuesta JSON"]
-    respuesta -->|HTTP| cliente
-```
-
-Por ejemplo, `GET /tasks/7` busca una sola fila mediante `fetch_one()`. En cambio, `GET /tasks/` usa `fetch_all()` y devuelve una lista, incluso cuando está vacía.
-
 ## Ejecutar en local
 
 Necesitas Git, Python 3.10 o posterior con `venv`, PostgreSQL en ejecución y un usuario con permisos para crear la base de datos y la tabla. Los comandos usan Bash.
