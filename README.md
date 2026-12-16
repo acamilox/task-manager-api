@@ -11,4 +11,15 @@ Aquí evalúo la interacción de cliente-servidor, la comunicación entre el fro
 
 <img width="1903" height="888" alt="image" src="https://github.com/user-attachments/assets/2b17c7b2-964b-498e-81b1-0b3c0a26bcab" />
 
+
 En esta vista previa se han creado los endpoints para las distintas funcionalidades que compone mi administrador de tareas, agrupados por 2 pequeños bloques llamados **Información General de la API** y **Tareas**
+
+
+# Consumo del primer endpoint de la ruta raíz /
+
+<img width="1903" height="888" alt="image" src="https://github.com/user-attachments/assets/6fe41850-c7a9-42a1-b213-ec3ca817ecea" />
+
+En esta primera prueba realizo una llamada o petición tipo GET al servidor respondiendo con un estado 200 ok como respuesta, afirmando que la petición ha llegado correctamente mostrando el mensaje de bienvenida **Bienvenidos a la API de Task Manager!**
+
+# Listado de tareas de ejemplo para mi task manager api
+
