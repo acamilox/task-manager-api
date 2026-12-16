@@ -1,18 +1,29 @@
-# Creación de los endpoints
 from fastapi import APIRouter
 from app.database.db import fetch_all, fetch_one
-from app.schemas.task import RespuestaTareas
 
-router = APIRouter()
+# Creación de los endpoints
+# Agrupar los endpoints en una sola categoría llamada Tareas
+router = APIRouter(
+    prefix="/tasks",
+    tags=["Tareas"]
+)
 
-# Creación del GET para listar tareas
-@router.get("/tasks", response_model=list[RespuestaTareas], tags=["Listado de Tareas"])
+@router.get("/", summary="Listar tareas", description="Obtiene el listado de todas las tareas")
 def get_all_tasks():
     return fetch_all("SELECT * FROM tasks ORDER BY id ASC")
 
 
-# Creación del POST para establecer una nueva tarea
-@router.post("/tasks", response_model=RespuestaTareas, tags=["Creación de Tareas"])
+@router.get("/{id}", summary="Listar tarea por id", description="Obtiene una tarea específica por su ID")
+def get_task_by_id(id: int):
+    query = """
+            SELECT * FROM tasks
+            WHERE id = %s
+            """
+    values = (id,)
+    return fetch_one(query, values)
+
+
+@router.post("/", summary="Crear una tarea nueva")
 def create_task(titulo: str, descripcion: str, completado: bool):
     query = """
             INSERT INTO tasks (titulo, descripcion, completado)
@@ -23,8 +34,7 @@ def create_task(titulo: str, descripcion: str, completado: bool):
     return fetch_one(query, values)
 
 
-# Creación del PUT para actualizar una nueva tarea
-@router.put("/tasks/{id}", response_model=RespuestaTareas, tags=["Actualización de Tareas"])
+@router.put("/{id}", summary="Actualizar una tarea por id")
 def update_task(id: int, titulo: str, descripcion: str, completado: bool):
     query = """
             UPDATE tasks
@@ -35,9 +45,7 @@ def update_task(id: int, titulo: str, descripcion: str, completado: bool):
     values = (titulo, descripcion, completado, id)
     return fetch_one(query, values)
 
-
-# Creación del DELETE para borrar una tarea
-@router.delete("/tasks/{id}", response_model=RespuestaTareas, tags=["Eliminación de Tareas"])
+@router.delete("/{id}", summary="Eliminar una tarea por id")
 def delete_task(id: int):
     query = """
             DELETE FROM tasks

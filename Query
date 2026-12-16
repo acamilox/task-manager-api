@@ -1,0 +1,14 @@
+-- Creo la tabla task
+CREATE TABLE tasks (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    titulo VARCHAR(150) NOT NULL,
+    descripcion TEXT,
+    completado BOOLEAN NOT NULL DEFAULT FALSE,
+    fecha_creacion TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Listar tareas con su estado de completado true o false
+SELECT * FROM tasks;
+
+-- Vaciar información de la tabla y resetear el ID a 1
+TRUNCATE TABLE tasks RESTART IDENTITY;
