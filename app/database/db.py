@@ -19,14 +19,22 @@ class DatabaseConnection:
 
     def get_connection(self):
         if self.connection is None or self.connection.closed:
-            self.connection = connect(
-                host=os.getenv("DB_HOST"),
-                port=os.getenv("DB_PORT"),
-                database=os.getenv("DB_NAME"),
-                user=os.getenv("DB_USER"),
-                password=os.getenv("DB_PASSWORD"),
-                cursor_factory=RealDictCursor
-            )
+            database_url = os.getenv("DATABASE_URL")
+
+            if database_url:
+                self.connection = connect(
+                    database_url,
+                    cursor_factory=RealDictCursor
+                )
+            else:
+                self.connection = connect(
+                    host=os.getenv("DB_HOST"),
+                    port=os.getenv("DB_PORT"),
+                    database=os.getenv("DB_NAME"),
+                     user=os.getenv("DB_USER"),
+                    password=os.getenv("DB_PASSWORD"),
+                    cursor_factory=RealDictCursor
+                )
 
         return self.connection
 
