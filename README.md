@@ -15,11 +15,21 @@ Aquí evalúo la interacción de cliente-servidor, la comunicación entre el fro
 En esta vista previa se han creado los endpoints para las distintas funcionalidades que compone mi administrador de tareas, agrupados por 2 pequeños bloques llamados **Información General de la API** y **Tareas**
 
 
-# Consumo del primer endpoint de la ruta raíz /
+# Prueba de los endpoints
 
 <img width="1903" height="888" alt="image" src="https://github.com/user-attachments/assets/6fe41850-c7a9-42a1-b213-ec3ca817ecea" />
 
 En esta primera prueba realizo una llamada o petición tipo GET al servidor respondiendo con un estado 200 ok como respuesta, afirmando que la petición ha llegado correctamente mostrando el mensaje de bienvenida **Bienvenidos a la API de Task Manager!**
 
-# Listado de tareas de ejemplo para mi task manager api
+# Endpoint listar tareas
+
+<img width="1903" height="888" alt="image" src="https://github.com/user-attachments/assets/e2d1031c-2acb-4298-a0f7-79129a3d5d70" />
+
+<img width="1903" height="888" alt="image" src="https://github.com/user-attachments/assets/89794fe5-99b2-4a8e-b6bd-6b0930541220" />
+
+<img width="1903" height="888" alt="image" src="https://github.com/user-attachments/assets/4cd41b81-e933-4ea9-b0f6-e3fb3c46f796" />
+
+En esta primera prueba del endpoint llamado Listar Tareas y se realiza la respectiva verificación obteniendo un código de estado 200 ok y recibiendo la respuesta en formato JSON el cual se enlistan todas las tareas que tengo actualmente disponibles.
+
+
 
