@@ -21,7 +21,7 @@ En esta vista previa se han creado los endpoints para las distintas funcionalida
 
 En esta primera prueba realizo una llamada o petición tipo GET al servidor respondiendo con un estado 200 ok como respuesta, afirmando que la petición ha llegado correctamente mostrando el mensaje de bienvenida **Bienvenidos a la API de Task Manager!**
 
-# Endpoint listar tareas
+# Endpoint listar tareas - GET
 
 <img width="1903" height="888" alt="image" src="https://github.com/user-attachments/assets/e2d1031c-2acb-4298-a0f7-79129a3d5d70" />
 
@@ -30,6 +30,18 @@ En esta primera prueba realizo una llamada o petición tipo GET al servidor resp
 <img width="1903" height="888" alt="image" src="https://github.com/user-attachments/assets/4cd41b81-e933-4ea9-b0f6-e3fb3c46f796" />
 
 En esta primera prueba del endpoint llamado Listar Tareas y se realiza la respectiva verificación obteniendo un código de estado 200 ok y recibiendo la respuesta en formato JSON el cual se enlistan todas las tareas que tengo actualmente disponibles.
+
+# Endpoint agregar una nueva tarea - POST
+
+<img width="1903" height="888" alt="image" src="https://github.com/user-attachments/assets/90ab0597-449b-459c-9a98-38511e39944f" />
+
+Para este endpoint he agregado una nueva tarea el cual como parámetros principales, establecí que el endpoint POST solo reciba un título, una descripción y un estado de completado ya sea true o false. True para indicar que la tarea ya se realizó y False que indica que esta tarea aún sigue pendiente. No incluí el id debido a que en la creación de la BD llamada task_manager la establecíu como AUTO_INCREMENT , es decir, automáticamente a medida que se van ingresando nuevas tareas el contador va ir subiendo de uno en uno, para así no hacerlo manualmente y dejar que el mismo motor de base de datos lo realice, por eso no lo incluí como parámetro. Cabe aclarar que, si un campo está incompleto, lo marcará como error ya que aquí todos sus campos son **OBLIGATORIOS**.
+
+Ahora bien, una vez completado los datos , se da clic en Execute, como resultado obteniendo un 200 OK indicando que una nueva tarea ha sido agregada o registrada en el servidor.
+
+<img width="1903" height="888" alt="image" src="https://github.com/user-attachments/assets/905c36a9-3cbf-4428-a8f5-f3609c274096" />
+
+
 
 
 
