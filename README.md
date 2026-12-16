@@ -4,6 +4,16 @@ API REST para crear, listar, actualizar y eliminar tareas. Cada tarea tiene un t
 
 FastAPI expone las rutas y genera la documentación interactiva. La aplicación usa Pydantic para validar las respuestas y Psycopg2 para ejecutar consultas SQL parametrizadas.
 
+## Probar la API en Vercel
+
+La [API pública](https://task-manager-api-iota-jet.vercel.app/) se ejecuta en Vercel y guarda las tareas en PostgreSQL mediante Neon.
+
+**[Abrir Swagger UI](https://task-manager-api-iota-jet.vercel.app/docs)** · [Consultar tareas](https://task-manager-api-iota-jet.vercel.app/tasks/) · [Ver esquema OpenAPI](https://task-manager-api-iota-jet.vercel.app/openapi.json)
+
+Para probar la conexión sin modificar datos, abre Swagger UI, despliega `GET /tasks/` y selecciona **Try it out → Execute**. Una respuesta `200 OK` con una lista JSON confirma que la API pudo consultar PostgreSQL.
+
+La demo comparte los datos entre visitantes. Usa solo datos de prueba y evita modificar o eliminar tareas ajenas.
+
 ## Ejecutar en local
 
 Necesitas Git, Python 3.10 o posterior con `venv`, PostgreSQL en ejecución y un usuario con permisos para crear la base de datos y la tabla. Los comandos usan Bash.
@@ -21,7 +31,7 @@ cp -n .env.example .env
 
 ### 2. Configurar PostgreSQL
 
-Edita `.env` con los datos de tu servidor. Estas son las cinco variables que lee [db.py](app/database/db.py).
+Para usar PostgreSQL local, deja `DATABASE_URL` sin definir tanto en la terminal como en `.env`. Si tiene un valor, [db.py](app/database/db.py) le da prioridad sobre estas cinco variables locales.
 
 ```dotenv
 DB_HOST=localhost
@@ -60,6 +70,14 @@ python -m uvicorn app.main:app --reload
 ```
 
 Abre [Swagger UI](http://127.0.0.1:8000/docs) para probar las operaciones o consulta el [esquema OpenAPI](http://127.0.0.1:8000/openapi.json). Una petición a `GET /tasks/` comprueba la conexión a PostgreSQL y devuelve `[]` si la tabla está vacía.
+
+## Desplegar tu propia instancia en Vercel
+
+1. Importa el repositorio en Vercel. Selecciona **FastAPI** y conserva la raíz del proyecto (`./`), donde está `requirements.txt`. El punto de entrada es [app/main.py](app/main.py).
+2. En **Storage**, crea o vincula una base de datos PostgreSQL de Neon al proyecto.
+3. En **Settings → Environment Variables**, comprueba que `DATABASE_URL` contiene la cadena de conexión de Neon para **Production**. Mantén su valor fuera del repositorio.
+4. En el editor SQL de Neon, ejecuta únicamente el bloque `CREATE TABLE IF NOT EXISTS tasks` de [Configurar PostgreSQL](#2-configurar-postgresql). La base remota empieza sin los registros de tu equipo.
+5. Vuelve a desplegar la aplicación para aplicar las variables de entorno. En tu dominio, abre `/docs` y prueba `GET /tasks/`.
 
 ## Operaciones
 
