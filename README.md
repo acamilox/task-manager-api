@@ -154,7 +154,3 @@ Estas capturas muestran el desarrollo local. La consulta individual por ID apare
 | [app/database/db.py](app/database/db.py) | Gestiona la conexión, los cursores y las transacciones. |
 | [app/schemas/task.py](app/schemas/task.py) | Define los modelos de datos de Pydantic. |
 | [app/crud/task.py](app/crud/task.py) | Contiene funciones de acceso a tareas pendientes de integrar con el router. |
-
-## Límites actuales
-
-El proyecto está pensado para desarrollo local. Las solicitudes comparten una conexión a PostgreSQL. Si se intenta actualizar o eliminar un ID inexistente, la API puede devolver un error 500. Queda pendiente responder con 404 y añadir pruebas automatizadas para estos casos.
