@@ -11,4 +11,4 @@ Aquí evalúo la interacción de cliente-servidor, la comunicación entre el fro
 
 <img width="1903" height="888" alt="image" src="https://github.com/user-attachments/assets/2b17c7b2-964b-498e-81b1-0b3c0a26bcab" />
 
-
+En esta vista previa se han creado los endpoints para las distintas funcionalidades que compone mi administrador de tareas, agrupados por 2 pequeños bloques llamados **Información General de la API** y **Tareas**
