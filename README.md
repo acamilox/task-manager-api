@@ -4,6 +4,36 @@ API REST para crear, listar, actualizar y eliminar tareas. Cada tarea tiene un t
 
 FastAPI expone las rutas y genera la documentación interactiva. La aplicación usa Pydantic para validar las respuestas y Psycopg2 para ejecutar consultas SQL parametrizadas.
 
+## Cómo funciona una petición
+
+El cliente elige una operación en Swagger UI o Postman. FastAPI valida los parámetros y llama a la función correspondiente del router. El router prepara el SQL y delega su ejecución en Psycopg2.
+
+```mermaid
+flowchart TD
+    cliente["Cliente · Swagger UI o Postman"] -->|Petición HTTP| api["FastAPI · app/main.py"]
+    api -->|Ruta y parámetros| router["app/routers/task.py"]
+    router --> lista["GET /tasks/<br/>Listar"]
+    router --> una["GET /tasks/{id}<br/>Consultar"]
+    router --> crear["POST /tasks/<br/>Crear"]
+    router --> editar["PUT /tasks/{id}<br/>Actualizar"]
+    router --> borrar["DELETE /tasks/{id}<br/>Eliminar"]
+    lista -->|SELECT| todas["fetch_all()"]
+    una -->|SELECT| fila["fetch_one()"]
+    crear -->|INSERT| fila
+    editar -->|UPDATE| fila
+    borrar -->|DELETE| fila
+    subgraph db["app/database/db.py"]
+        todas --> cursor["Psycopg2 · Conexión y cursor"]
+        fila --> cursor
+    end
+    cursor -->|SQL parametrizado| pg[("PostgreSQL · tasks")]
+    pg -->|Filas| resultado["Psycopg2 devuelve los datos al router"]
+    resultado --> respuesta["FastAPI genera la respuesta JSON"]
+    respuesta -->|HTTP| cliente
+```
+
+Por ejemplo, `GET /tasks/7` busca una sola fila mediante `fetch_one()`. En cambio, `GET /tasks/` usa `fetch_all()` y devuelve una lista, incluso cuando está vacía.
+
 ## Ejecutar en local
 
 Necesitas Git, Python 3.10 o posterior con `venv`, PostgreSQL en ejecución y un usuario con permisos para crear la base de datos y la tabla. Los comandos usan Bash.
@@ -59,7 +89,7 @@ Desde la raíz del proyecto, con el entorno virtual activo, ejecuta
 python -m uvicorn app.main:app --reload
 ```
 
-Abre [Swagger UI](http://127.0.0.1:8000/docs) para probar las operaciones o consulta el [esquema OpenAPI](http://127.0.0.1:8000/openapi.json). Una petición a `GET /tasks` comprueba la conexión a PostgreSQL y devuelve `[]` si la tabla está vacía.
+Abre [Swagger UI](http://127.0.0.1:8000/docs) para probar las operaciones o consulta el [esquema OpenAPI](http://127.0.0.1:8000/openapi.json). Una petición a `GET /tasks/` comprueba la conexión a PostgreSQL y devuelve `[]` si la tabla está vacía.
 
 ## Operaciones
 
@@ -67,8 +97,9 @@ Abre [Swagger UI](http://127.0.0.1:8000/docs) para probar las operaciones o cons
 | --- | --- | --- |
 | GET | `/` | Mensaje de bienvenida |
 | GET | `/info` | Nombre y versión de la API |
-| GET | `/tasks` | Lista de tareas ordenadas por ID |
-| POST | `/tasks` | Tarea creada con su ID y fecha |
+| GET | `/tasks/` | Lista de tareas ordenadas por ID |
+| GET | `/tasks/{id}` | Tarea con el ID indicado |
+| POST | `/tasks/` | Tarea creada con su ID y fecha |
 | PUT | `/tasks/{id}` | Tarea actualizada |
 | DELETE | `/tasks/{id}` | Tarea eliminada |
 
@@ -77,7 +108,7 @@ Abre [Swagger UI](http://127.0.0.1:8000/docs) para probar las operaciones o cons
 En esta versión, POST y PUT requieren `titulo`, `descripcion` y `completado` como parámetros de consulta en la URL. Usa un título de 1 a 150 caracteres. Puedes enviar `descripcion=` si quieres dejarla vacía.
 
 ```bash
-curl -X POST 'http://127.0.0.1:8000/tasks?titulo=Preparar%20entrevista&descripcion=Repasar%20SQL&completado=false'
+curl -X POST 'http://127.0.0.1:8000/tasks/?titulo=Preparar%20entrevista&descripcion=Repasar%20SQL&completado=false'
 ```
 
 Ejemplo de respuesta
@@ -96,12 +127,12 @@ Para marcarla como completada, sustituye el `1` por el ID devuelto al crearla. D
 
 ```bash
 curl -X PUT 'http://127.0.0.1:8000/tasks/1?titulo=Preparar%20entrevista&descripcion=Repasar%20SQL&completado=true'
-curl 'http://127.0.0.1:8000/tasks'
+curl 'http://127.0.0.1:8000/tasks/'
 ```
 
 ## Pruebas desde Swagger UI
 
-Estas capturas muestran el desarrollo local. La consulta individual por ID aparece en las pruebas, pero aún no forma parte de las rutas publicadas en esta rama.
+Estas capturas muestran las pruebas locales de las operaciones de tareas.
 
 <details>
 <summary>Vista general y conexión</summary>
