@@ -41,6 +41,11 @@ Ahora bien, una vez completado los datos , se da clic en Execute, como resultado
 
 <img width="1903" height="888" alt="image" src="https://github.com/user-attachments/assets/905c36a9-3cbf-4428-a8f5-f3609c274096" />
 
+# Verificación en la Base de Datos
+
+Para la verificación basta con hacer un **SELECT * FROM tasks; y me enlista todas las tareas incluyendo la nueva que se agregó
+
+<img width="1912" height="1001" alt="image" src="https://github.com/user-attachments/assets/42977f5b-b71d-44c2-bad7-1538ba536957" />
 
 
 
