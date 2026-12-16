@@ -6,3 +6,9 @@ Este proyecto tiene como objetivo proporcionar una interfaz sencilla por medio d
 
 Aquí evalúo la interacción de cliente-servidor, la comunicación entre el frontend y el backend, y la implementación de buenas prácticas en el desarrollo de APIs RESTful.
 
+
+# Vista general del Task Manager API
+
+<img width="1903" height="888" alt="image" src="https://github.com/user-attachments/assets/2b17c7b2-964b-498e-81b1-0b3c0a26bcab" />
+
+
